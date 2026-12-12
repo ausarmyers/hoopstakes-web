@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { SocialLinks } from '@/components/social-links'
 
 export function LegalPage({
   title,
@@ -18,6 +19,9 @@ export function LegalPage({
           <p className="text-sm italic text-slate-500">Last updated: {updated}</p>
         </div>
         <div className="space-y-6 text-[15px] leading-7 text-slate-700">{children}</div>
+        <div className="mt-10 border-t border-orange-100 pt-6">
+          <SocialLinks />
+        </div>
       </div>
     </main>
   )
