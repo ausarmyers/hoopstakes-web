@@ -11,14 +11,14 @@ export function LegalPage({
   children: ReactNode
 }) {
   return (
-    <main className="min-h-screen bg-[radial-gradient(ellipse_at_top,_rgba(249,115,22,0.18),_transparent_55%)] px-4 py-10 sm:py-16">
-      <div className="mx-auto max-w-4xl rounded-3xl bg-white p-6 text-slate-900 shadow-[0_30px_120px_rgba(0,0,0,0.5)] sm:p-10">
+    <main className="min-h-screen bg-[radial-gradient(ellipse_at_top,_rgba(255,107,53,0.14),_transparent_55%)] px-4 py-10 sm:py-16">
+      <div className="mx-auto max-w-4xl rounded-3xl border border-line bg-paper p-6 text-ink shadow-[0_20px_60px_rgba(122,92,46,0.12)] sm:p-10">
         <div className="mb-8 space-y-2">
-          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-orange-500">HoopStakes</p>
-          <h1 className="text-3xl font-black tracking-tight text-slate-950 sm:text-5xl">{title}</h1>
-          <p className="text-sm italic text-slate-500">Last updated: {updated}</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-ink">HoopStakes</p>
+          <h1 className="font-display text-4xl uppercase tracking-tight text-ink sm:text-6xl">{title}</h1>
+          <p className="text-sm italic text-ink-soft">Last updated: {updated}</p>
         </div>
-        <div className="space-y-6 text-[15px] leading-7 text-slate-700">{children}</div>
+        <div className="space-y-6 text-[15px] leading-7 text-ink/80">{children}</div>
       </div>
       <div className="mt-10">
         <SocialLinks />

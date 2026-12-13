@@ -29,7 +29,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`scroll-smooth ${anton.variable}`}>
-      <body className="bg-[#0a0a0a] font-sans text-white antialiased">
+      <body className="bg-cream font-sans text-ink antialiased selection:bg-brand selection:text-white">
         <SiteHeader />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
