@@ -22,7 +22,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(255,107,53,0.18),_transparent_55%)]" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-12 md:grid-cols-2 md:pt-20">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 pb-6 pt-10 md:grid-cols-2 md:gap-12 md:pb-20 md:pt-20">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-ink-soft">
               <span className="relative flex h-2 w-2">
@@ -69,7 +69,7 @@ export default function HomePage() {
             </ul>
           </div>
 
-          <div className="relative mx-auto h-[420px] w-full max-w-md sm:h-[500px]">
+          <div className="relative mx-auto aspect-[4/3] w-full max-w-md">
             <div className="absolute inset-x-6 inset-y-10 rounded-[2.5rem] bg-brand/25 blur-3xl" />
             <Image
               src="/showcase/rank.jpg"
@@ -108,14 +108,14 @@ export default function HomePage() {
       </div>
 
       {/* Showcase */}
-      <section id="app" className="scroll-mt-20 px-4 py-20">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-ink px-6 py-14 sm:px-12 sm:py-16">
+      <section id="app" className="scroll-mt-20 px-3 py-10 sm:px-4 md:py-20">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-ink px-5 py-8 sm:rounded-[2.5rem] sm:px-12 sm:py-16">
           <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full border-[3px] border-cream/5" />
           <p className="relative text-xs font-bold uppercase tracking-[0.25em] text-brand">The App</p>
-          <h2 className="relative mt-2 font-display text-5xl uppercase tracking-tight text-cream sm:text-6xl">
+          <h2 className="relative mt-2 font-display text-4xl uppercase tracking-tight text-cream sm:text-6xl">
             Built for the court<Dot />
           </h2>
-          <div className="relative mt-12">
+          <div className="relative mt-6 md:mt-12">
             <ShowcaseCarousel />
           </div>
         </div>

@@ -54,7 +54,7 @@ export function ShowcaseCarousel() {
 
   return (
     <div
-      className="grid items-center gap-10 md:grid-cols-[1fr_1.1fr] md:gap-16"
+      className="grid items-center gap-6 md:grid-cols-[1fr_1.1fr] md:gap-16"
       role="region"
       aria-roledescription="carousel"
       aria-label="App screens"
@@ -64,7 +64,7 @@ export function ShowcaseCarousel() {
       }}
     >
       <div className="order-2 md:order-1">
-        <div className="flex gap-2" role="group" aria-label="Choose a screen">
+        <div className="hidden gap-2 sm:flex" role="group" aria-label="Choose a screen">
           {SLIDES.map((s, i) => (
             <button
               key={s.word}
@@ -81,13 +81,13 @@ export function ShowcaseCarousel() {
         </div>
 
         <div key={slide.word} className="animate-in fade-in slide-in-from-bottom-2 duration-500" aria-live="polite">
-          <p className="mt-8 font-display text-7xl uppercase leading-none text-cream sm:text-8xl">
+          <p className="hidden font-display text-5xl uppercase leading-none text-cream sm:mt-5 sm:block sm:text-7xl md:mt-8 lg:text-8xl">
             {slide.word}
             <span className="ml-1 inline-block h-[0.18em] w-[0.18em] bg-brand" />
           </p>
-          <h3 className="mt-5 text-2xl font-bold text-cream sm:text-3xl">{slide.title}</h3>
-          <p className="mt-3 max-w-md text-lg leading-8 text-cream/65">{slide.body}</p>
-          <ul className="mt-6 space-y-3">
+          <h3 className="text-xl font-bold text-cream sm:mt-3 sm:text-3xl md:mt-5">{slide.title}</h3>
+          <p className="mt-2 max-w-md text-base leading-7 text-cream/65 sm:text-lg sm:leading-8 md:mt-3">{slide.body}</p>
+          <ul className="mt-6 hidden space-y-3 sm:block">
             {slide.points.map((p) => (
               <li key={p} className="flex items-center gap-3 font-medium text-cream/90">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/20 text-brand">
@@ -107,7 +107,7 @@ export function ShowcaseCarousel() {
       </div>
 
       <div className="order-1 md:order-2">
-        <div className="relative mx-auto max-w-sm">
+        <div className="relative mx-auto max-w-[220px] sm:max-w-xs md:max-w-sm">
           <div className="absolute -inset-8 rounded-[3rem] bg-brand/30 blur-3xl" />
           <div
             ref={trackRef}
@@ -136,7 +136,7 @@ export function ShowcaseCarousel() {
             ))}
           </div>
 
-          <div className="relative mt-6 flex items-center justify-between">
+          <div className="relative mt-4 flex items-center justify-between md:mt-6">
             <button
               type="button"
               onClick={() => goTo(index - 1)}
