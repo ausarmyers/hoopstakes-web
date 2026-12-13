@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="🏀 HoopStakes Terms of Service" updated="May 12, 2026">
+    <LegalPage title="🏀 HoopStakes Terms of Service" updated="December 12, 2026">
       <p>
         <strong>PLEASE READ THESE TERMS CAREFULLY BEFORE USING HOOPSTAKES.</strong>
       </p>
@@ -31,8 +31,11 @@ export default function TermsPage() {
           <li>Court check-in at participating basketball courts</li>
           <li>Match submission with opponent confirmation</li>
           <li>LEO scoring based on wins, margin, streaks, and consistency</li>
-          <li>Virtual credits that can be redeemed for cash after verification</li>
+          <li>An optional monthly membership that unlocks premium features</li>
         </ul>
+        <p className="mt-4">
+          HoopStakes is a skill-tracking and community app. It does not offer real-money wagering, cash prizes, or payouts of any kind.
+        </p>
       </section>
 
       <section>

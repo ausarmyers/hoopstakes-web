@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="🏀 HoopStakes Privacy Policy" updated="May 12, 2026">
+    <LegalPage title="🏀 HoopStakes Privacy Policy" updated="December 12, 2026">
       <p>
         <strong>HoopStakes</strong> ("we," "our," or "us") is committed to protecting your privacy.
         This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application HoopStakes (the "App").
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         <h2 className="text-2xl font-bold text-slate-950">1. Information We Collect</h2>
         <h3 className="mt-4 text-xl font-semibold text-slate-900">1.1 Account Information</h3>
         <ul className="list-disc space-y-2 pl-6">
-          <li><strong>Email Address:</strong> Collected during sign-up for account creation, recovery, and cashout verification</li>
+          <li><strong>Email Address:</strong> Collected during sign-up for account creation and recovery</li>
           <li><strong>Display Name:</strong> Your chosen basketball nickname shown on leaderboards</li>
           <li><strong>Date of Birth:</strong> Collected to enforce our 13+ age requirement</li>
         </ul>
@@ -43,7 +43,7 @@ export default function PrivacyPage() {
           <li><strong>Provide Core Features:</strong> Court check-in, match submission, LEO scoring, leaderboards</li>
           <li><strong>Account Management:</strong> Authentication, profile updates, password recovery</li>
           <li><strong>Fair Play Enforcement:</strong> Geofence verification, dispute resolution, fraud detection</li>
-          <li><strong>Cashout Processing:</strong> Verify identity, process payouts to eligible users</li>
+          <li><strong>Membership Status:</strong> Confirm your subscription through Apple or Google. We never receive your payment card details.</li>
           <li><strong>App Improvement:</strong> Analyze usage patterns, fix bugs, optimize performance</li>
         </ul>
       </section>

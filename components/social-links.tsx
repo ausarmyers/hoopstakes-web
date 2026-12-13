@@ -45,7 +45,7 @@ export function SocialLinks({ showHandles = false }: { showHandles?: boolean }) 
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`HoopStakes on ${s.name}`}
-          className="inline-flex items-center gap-2 rounded-full border border-orange-100 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-orange-300 hover:text-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(249,115,22,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
         >
           {s.icon}
           {showHandles && <span>{s.handle}</span>}
