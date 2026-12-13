@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Anton, Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SiteHeader } from '@/components/site-header'
+import { PanelHost } from '@/components/info-panels'
 import './globals.css'
 
 const _geist = Geist({ subsets: ["latin"] });
@@ -32,6 +33,7 @@ export default function RootLayout({
       <body className="bg-cream font-sans text-ink antialiased selection:bg-brand selection:text-white">
         <SiteHeader />
         {children}
+        <PanelHost />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

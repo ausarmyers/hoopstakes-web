@@ -3,33 +3,25 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
+import { openPanel, type PanelId } from '@/components/info-panels'
 
-const SECTIONS = [
-  { id: 'app', label: 'The App' },
-  { id: 'courts', label: 'Courts' },
-  { id: 'leo', label: 'LEO Rank' },
-  { id: 'faq', label: 'FAQ' },
-  { id: 'support', label: 'Support' },
+const PANEL_NAV: { label: string; hint: string; panel: PanelId }[] = [
+  { label: 'Find Courts', hint: 'Search courts and get directions', panel: 'courts' },
+  { label: 'How It Works', hint: 'Check in, play, climb', panel: 'how' },
+  { label: 'LEO Rank', hint: 'How your skill rating works', panel: 'leo' },
+  { label: 'FAQ', hint: 'Quick answers', panel: 'faq' },
+  { label: 'Support', hint: 'Get help from our team', panel: 'support' },
 ]
 
-const NAV = [
+const LINKS = [
   { label: 'Home', href: '/' },
-  { label: 'The App', href: '/#app' },
-  { label: 'Find Courts', href: '/#courts' },
-  { label: 'LEO Rank', href: '/#leo' },
-  { label: 'FAQ', href: '/#faq' },
-  { label: 'Follow Us', href: '/#follow' },
-  { label: 'Support', href: '/#support' },
   { label: 'Privacy Policy', href: '/privacy' },
   { label: 'Terms of Service', href: '/terms' },
 ]
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState<string | null>(null)
-  const pathname = usePathname()
 
   useEffect(() => {
     if (!open) return
@@ -38,27 +30,10 @@ export function SiteHeader() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  useEffect(() => {
-    if (pathname !== '/') {
-      setActive(null)
-      return
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          const id = e.target.id
-          if (e.isIntersecting) setActive(id)
-          else setActive((prev) => (prev === id ? null : prev))
-        })
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    )
-    SECTIONS.forEach(({ id }) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    })
-    return () => observer.disconnect()
-  }, [pathname])
+  const show = (panel: PanelId) => {
+    setOpen(false)
+    openPanel(panel)
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-cream/85 backdrop-blur-lg">
@@ -68,48 +43,60 @@ export function SiteHeader() {
           <span className="font-display text-xl uppercase tracking-wide text-ink">HoopStakes</span>
         </Link>
 
-        <nav aria-label="Sections" className="hidden items-center gap-1 md:flex">
-          {SECTIONS.map((s) => (
-            <Link
-              key={s.id}
-              href={`/#${s.id}`}
-              aria-current={active === s.id ? 'location' : undefined}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
-                active === s.id ? 'bg-ink text-cream' : 'text-ink-soft hover:bg-line/60 hover:text-ink'
-              }`}
-            >
-              {s.label}
-            </Link>
-          ))}
-        </nav>
-
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          aria-controls="site-menu"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-paper text-ink transition hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => show('courts')}
+            className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-cream transition hover:bg-brand sm:inline-flex"
+          >
+            Find a court
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-paper text-ink transition hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {open && (
-        <nav id="site-menu" className="border-t border-line bg-cream">
-          <ul className="mx-auto grid max-w-6xl gap-1 px-4 py-3 sm:grid-cols-2">
-            {NAV.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-xl px-3 py-3 font-display text-2xl uppercase tracking-wide text-ink/80 transition hover:bg-paper hover:text-brand"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <nav id="site-menu" className="border-t border-line bg-cream animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="mx-auto grid max-w-6xl gap-6 px-4 py-5 md:grid-cols-[2fr_1fr]">
+            <ul className="grid gap-1 sm:grid-cols-2">
+              {PANEL_NAV.map((item) => (
+                <li key={item.panel}>
+                  <button
+                    type="button"
+                    onClick={() => show(item.panel)}
+                    className="group block w-full rounded-2xl px-4 py-3 text-left transition hover:bg-paper"
+                  >
+                    <span className="block font-display text-2xl uppercase tracking-wide text-ink transition group-hover:text-brand">
+                      {item.label}
+                    </span>
+                    <span className="block text-sm text-ink-soft">{item.hint}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <ul className="flex flex-col gap-1 border-t border-line pt-4 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+              {LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="block rounded-xl px-4 py-2 font-semibold text-ink-soft transition hover:bg-paper hover:text-ink"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </nav>
       )}
     </header>

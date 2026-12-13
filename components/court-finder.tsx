@@ -73,7 +73,7 @@ export function CourtFinder() {
   }
 
   return (
-    <div className="rounded-[2rem] border border-line bg-paper p-5 shadow-[0_20px_60px_rgba(122,92,46,0.1)] sm:p-8">
+    <div>
       <div className="flex flex-col gap-3 sm:flex-row">
         <label className="relative flex-1">
           <span className="sr-only">Search courts</span>
