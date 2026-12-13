@@ -3,32 +3,14 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { SocialLinks } from '@/components/social-links'
 import { PanelButton } from '@/components/info-panels'
+import { ShowcaseCarousel } from '@/components/showcase-carousel'
 
 export const metadata: Metadata = {
   title: 'HoopStakes | Find runs. Climb the ranks.',
   description: 'HoopStakes helps you find pickup basketball, play fair 1v1 matchups, and track your LEO skill rank.',
 }
 
-const SHOWCASE = [
-  {
-    word: 'Play',
-    src: '/showcase/play.jpg',
-    alt: 'HoopStakes Nearby Courts screen showing live courts and players checked in',
-    line: 'See which courts are live and who is looking for a game.',
-  },
-  {
-    word: 'Rank',
-    src: '/showcase/rank.jpg',
-    alt: 'HoopStakes Rankings screen showing the top players in San Diego',
-    line: 'Every confirmed game moves your LEO. Climb your city board.',
-  },
-  {
-    word: 'Own',
-    src: '/showcase/own.jpg',
-    alt: 'HoopStakes player profile showing LEO rating, record, and stats',
-    line: 'Wins, streaks, badges. A record that speaks for you.',
-  },
-]
+const TRUST = ['4 cities live', 'Free to start', 'Opponent-confirmed scores']
 
 function Dot() {
   return <span className="ml-1 inline-block h-[0.18em] w-[0.18em] translate-y-[-0.05em] bg-brand align-baseline" />
@@ -77,59 +59,65 @@ export default function HomePage() {
                 How it works
               </PanelButton>
             </div>
+            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-ink-soft">
+              {TRUST.map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="relative mx-auto w-full max-w-sm md:max-w-md">
-            <div className="absolute -inset-6 rounded-[2.5rem] bg-brand/25 blur-3xl" />
+          <div className="relative mx-auto h-[420px] w-full max-w-md sm:h-[500px]">
+            <div className="absolute inset-x-6 inset-y-10 rounded-[2.5rem] bg-brand/25 blur-3xl" />
+            <Image
+              src="/showcase/rank.jpg"
+              alt=""
+              width={1080}
+              height={1351}
+              sizes="220px"
+              className="absolute left-0 top-10 w-[46%] -rotate-[8deg] rounded-[1.5rem] border border-line opacity-90 shadow-[0_20px_50px_rgba(122,92,46,0.25)]"
+            />
+            <Image
+              src="/showcase/own.jpg"
+              alt=""
+              width={1080}
+              height={1351}
+              sizes="220px"
+              className="absolute right-0 top-10 w-[46%] rotate-[8deg] rounded-[1.5rem] border border-line opacity-90 shadow-[0_20px_50px_rgba(122,92,46,0.25)]"
+            />
             <Image
               src="/showcase/play.jpg"
-              alt="HoopStakes app on a phone showing nearby courts"
+              alt="HoopStakes app screens: nearby courts, city rankings, and player profile"
               width={1080}
               height={1351}
               priority
-              className="relative h-auto w-full rotate-2 rounded-[2rem] border border-line shadow-[0_30px_80px_rgba(122,92,46,0.25)]"
+              sizes="280px"
+              className="absolute left-1/2 top-0 w-[58%] -translate-x-1/2 rounded-[1.75rem] border border-line shadow-[0_30px_80px_rgba(122,92,46,0.35)]"
             />
           </div>
         </div>
       </section>
 
       {/* Strip */}
-      <div className="bg-ink py-3">
-        <p className="mx-auto max-w-6xl px-4 text-center font-display text-xl uppercase tracking-[0.25em] text-cream sm:text-2xl">
-          Play <span className="text-brand">/</span> Rank <span className="text-brand">/</span> Own
+      <div className="bg-brand py-3">
+        <p className="mx-auto max-w-6xl px-4 text-center font-display text-xl uppercase tracking-[0.25em] text-white sm:text-2xl">
+          Play <span className="text-ink">/</span> Rank <span className="text-ink">/</span> Own
         </p>
       </div>
 
       {/* Showcase */}
-      <section id="app" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-20">
-        <h2 className="text-center font-display text-5xl uppercase tracking-tight sm:text-6xl">
-          Built for the court<Dot />
-        </h2>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {SHOWCASE.map((item) => (
-            <article
-              key={item.word}
-              className="group overflow-hidden rounded-[2rem] border border-line bg-paper shadow-[0_20px_50px_rgba(122,92,46,0.12)] transition duration-300 hover:-translate-y-2 hover:shadow-[0_30px_70px_rgba(255,107,53,0.2)]"
-            >
-              <div className="overflow-hidden">
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  width={1080}
-                  height={1351}
-                  sizes="(min-width: 768px) 33vw, 100vw"
-                  className="h-auto w-full transition duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="p-6">
-                <p className="font-display text-4xl uppercase leading-none">
-                  {item.word}
-                  <Dot />
-                </p>
-                <p className="mt-2 text-ink-soft">{item.line}</p>
-              </div>
-            </article>
-          ))}
+      <section id="app" className="scroll-mt-20 px-4 py-20">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-ink px-6 py-14 sm:px-12 sm:py-16">
+          <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full border-[3px] border-cream/5" />
+          <p className="relative text-xs font-bold uppercase tracking-[0.25em] text-brand">The App</p>
+          <h2 className="relative mt-2 font-display text-5xl uppercase tracking-tight text-cream sm:text-6xl">
+            Built for the court<Dot />
+          </h2>
+          <div className="relative mt-12">
+            <ShowcaseCarousel />
+          </div>
         </div>
       </section>
 
