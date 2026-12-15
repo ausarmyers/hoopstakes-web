@@ -97,9 +97,9 @@ export function PlayApp() {
   return (
     <div className="space-y-5">
       <header className="pt-2">
-        <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand">Web beta</p>
+        <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand">HoopStakes on the web</p>
         <h1 className="mt-1 font-display text-5xl uppercase leading-none tracking-tight text-ink">
-          {complete ? 'Your court' : 'Claim your handle'}
+          {complete ? 'Your court' : 'Get on the board'}
         </h1>
         <p className="mt-3 text-ink-soft">
           One HoopStakes account for web and app. Sign in with the same email in the app and everything carries over. Free.
@@ -709,7 +709,7 @@ function Leaderboard({ sessionReady, uid, profile, version }: { sessionReady: bo
         ) : rows.length === 0 ? (
           <p className="rounded-2xl bg-cream px-4 py-6 text-center text-sm text-ink-soft">
             {kind === 'leo' ? `No ranked players in ${city} yet.` : `No confirmed games in ${city} yet.`}
-            {!uid && ' Claim your handle and be the first.'}
+            {!uid && ' Create your account and be the first.'}
           </p>
         ) : (
           <ol className="divide-y divide-line overflow-hidden rounded-2xl border border-line">

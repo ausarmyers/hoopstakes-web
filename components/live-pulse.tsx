@@ -52,7 +52,14 @@ export function LivePulse() {
   useEffect(() => {
     if (!session) return
     fetchPulse().then(setPulse, () => setFailed(true))
-    fetchRecentRuns().then(setRuns, () => setRuns([]))
+    const loadRuns = () => fetchRecentRuns(5).then(setRuns, () => setRuns((prev) => prev ?? []))
+    loadRuns()
+    const id = setInterval(() => {
+      if (document.visibilityState !== 'visible') return
+      loadRuns()
+      fetchPulse().then(setPulse, () => {})
+    }, 120_000)
+    return () => clearInterval(id)
   }, [session])
 
   useEffect(() => {
@@ -152,11 +159,8 @@ export function LivePulse() {
           <div className="flex w-max animate-[hs-marquee_40s_linear_infinite] gap-10 whitespace-nowrap hover:[animation-play-state:paused] motion-reduce:animate-none">
             {[...runs, ...runs].map((r, i) => (
               <span key={`${r.id}-${i}`} aria-hidden={i >= runs.length} className="text-cream/50">
-                <span className="font-semibold text-cream/90">{r.winner}</span> beat{' '}
-                <span className="font-semibold text-cream/90">{r.loser}</span>{' '}
-                <span className="font-semibold text-brand">
-                  {r.winnerScore}–{r.loserScore}
-                </span>
+                <span className="font-bold text-cream/90">{r.winner}</span> ran{' '}
+                <span className="font-semibold italic text-brand">{r.winnerScore} pts</span>
                 {r.court && ` at ${r.court}`}
               </span>
             ))}

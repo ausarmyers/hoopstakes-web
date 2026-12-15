@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { PlayApp } from '@/components/play/play-app'
 
 export const metadata: Metadata = {
-  title: 'Play | HoopStakes Web Beta',
+  title: 'Play on the web | HoopStakes',
   description: 'Claim your HoopStakes handle, log 1v1 results, and see your city ranks. Same account as the app.',
 }
 

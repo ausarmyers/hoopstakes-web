@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Image from 'next/image'
 import { SocialLinks } from '@/components/social-links'
 import { PanelButton } from '@/components/info-panels'
 import { ShowcaseCarousel } from '@/components/showcase-carousel'
@@ -70,33 +69,11 @@ export default function HomePage() {
             </ul>
           </div>
 
-          <div className="relative mx-auto aspect-[4/3] w-full max-w-md">
-            <div className="absolute inset-x-6 inset-y-10 rounded-[2.5rem] bg-brand/25 blur-3xl" />
-            <Image
-              src="/showcase/rank.jpg"
-              alt=""
-              width={1080}
-              height={1351}
-              sizes="220px"
-              className="absolute left-0 top-10 w-[46%] -rotate-[8deg] rounded-[1.5rem] border border-line opacity-90 shadow-[0_20px_50px_rgba(122,92,46,0.25)]"
-            />
-            <Image
-              src="/showcase/own.jpg"
-              alt=""
-              width={1080}
-              height={1351}
-              sizes="220px"
-              className="absolute right-0 top-10 w-[46%] rotate-[8deg] rounded-[1.5rem] border border-line opacity-90 shadow-[0_20px_50px_rgba(122,92,46,0.25)]"
-            />
-            <Image
-              src="/showcase/play.jpg"
-              alt="HoopStakes app screens: nearby courts, city rankings, and player profile"
-              width={1080}
-              height={1351}
-              priority
-              sizes="280px"
-              className="absolute left-1/2 top-0 w-[58%] -translate-x-1/2 rounded-[1.75rem] border border-line shadow-[0_30px_80px_rgba(122,92,46,0.35)]"
-            />
+          <div id="live" className="relative scroll-mt-20">
+            <div className="pointer-events-none absolute inset-x-6 inset-y-10 rounded-[2.5rem] bg-brand/25 blur-3xl" />
+            <div className="relative">
+              <LivePulse />
+            </div>
           </div>
         </div>
       </section>
@@ -107,20 +84,6 @@ export default function HomePage() {
           Play <span className="text-ink">/</span> Rank <span className="text-ink">/</span> Own
         </p>
       </div>
-
-      {/* Live */}
-      <section id="live" className="scroll-mt-20 mx-auto grid max-w-6xl items-center gap-8 px-4 pt-10 md:grid-cols-2 md:gap-12 md:pt-20">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand">Live from the courts</p>
-          <h2 className="mt-2 font-display text-4xl uppercase tracking-tight text-ink sm:text-6xl">
-            Who&apos;s running it<Dot />
-          </h2>
-          <p className="mt-4 max-w-md text-lg text-ink-soft">
-            Real rankings and real results, straight from the app. Pick a city and see who&apos;s on top.
-          </p>
-        </div>
-        <LivePulse />
-      </section>
 
       {/* Showcase */}
       <section id="app" className="scroll-mt-20 px-3 py-10 sm:px-4 md:py-20">
