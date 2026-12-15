@@ -4,8 +4,9 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { onAuthStateChanged, signInAnonymously } from 'firebase/auth'
 import { onSnapshot } from 'firebase/firestore'
-import { ExternalLink, Zap } from 'lucide-react'
+import { ExternalLink, Info, Zap } from 'lucide-react'
 import { auth } from '@/lib/firebase'
+import { openPanel } from '@/components/info-panels'
 import { CITIES, COURTS, MATCH_CITIES, boardQuery, boardRows, fetchPulse, fetchRecentRuns, type BoardRow, type RecentRun } from '@/lib/play'
 
 const COURTS_OPEN = COURTS.filter((c) => MATCH_CITIES.includes(c.city)).length
@@ -91,7 +92,18 @@ export function LivePulse() {
 
       <div className="overflow-hidden rounded-2xl border border-line bg-cream/60">
         <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-          <p className="font-display text-lg uppercase tracking-[0.12em] text-ink">Top LEO · {city}</p>
+          <div className="flex min-w-0 items-center gap-1.5">
+            <p className="truncate font-display text-lg uppercase tracking-[0.12em] text-ink">Top LEO · {city}</p>
+            <button
+              type="button"
+              onClick={() => openPanel('leo')}
+              aria-label="What is LEO?"
+              title="What is LEO?"
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-ink-soft transition hover:bg-brand-tint hover:text-brand-ink"
+            >
+              <Info className="h-4 w-4" aria-hidden />
+            </button>
+          </div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/40 bg-brand/10 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.15em] text-brand">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-70 motion-reduce:animate-none" />

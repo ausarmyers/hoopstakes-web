@@ -90,10 +90,15 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-ink px-5 py-8 sm:rounded-[2.5rem] sm:px-12 sm:py-16">
           <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full border-[3px] border-cream/5" />
           <p className="relative text-xs font-bold uppercase tracking-[0.25em] text-brand">The App</p>
-          <h2 className="relative mt-2 font-display text-4xl uppercase tracking-tight text-cream sm:text-6xl">
-            Built for the court<Dot />
-          </h2>
-          <div className="relative mt-6 md:mt-12">
+          <div className="relative mt-2 flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-10">
+            <h2 className="font-display text-4xl uppercase tracking-tight text-cream sm:text-6xl">
+              Built for the court<Dot />
+            </h2>
+            <p className="max-w-sm text-cream/60 md:pb-2 md:text-right">
+              Find the run, prove your level, and keep a record that follows you to every court.
+            </p>
+          </div>
+          <div className="relative mt-8 md:mt-12">
             <ShowcaseCarousel />
           </div>
         </div>

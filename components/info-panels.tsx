@@ -101,6 +101,9 @@ const PANELS: Record<PanelId, { eyebrow: string; title: string; wide?: boolean; 
         <p className="text-ink-soft">
           LEO is your skill rating. It only moves on games both players confirm, and it is built from four things you control.
         </p>
+        <p className="-mt-4 text-sm text-ink-soft">
+          Everyone starts at 50. Until you have 3 confirmed games you show as <span className="font-semibold text-ink">Calibrating</span>.
+        </p>
         <div className="grid gap-3 sm:grid-cols-2">
           {LEO_FACTORS.map((f) => (
             <div key={f.title} className="rounded-2xl border border-line bg-cream p-4">
