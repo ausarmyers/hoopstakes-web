@@ -17,7 +17,7 @@ const AVATARS = [
   'from-amber-300 to-brand',
   'from-rose-400 to-brand-ink',
 ]
-const PLACE_COLORS = ['text-amber-300', 'text-cream/80', 'text-orange-400']
+const PLACE_COLORS = ['text-amber-600', 'text-stone-400', 'text-orange-700']
 
 function hash(s: string) {
   let h = 0
@@ -73,25 +73,25 @@ export function LivePulse() {
   }, [session, city])
 
   const stats = [
-    { label: 'Logged today', value: pulse?.today, color: 'text-lime-300' },
-    { label: 'Confirmed', value: pulse?.confirmed, color: 'text-brand' },
-    { label: 'Courts open', value: COURTS_OPEN, color: 'text-sky-300' },
+    { label: 'Logged today', value: pulse?.today, color: 'text-emerald-600', tile: 'bg-emerald-50 border-emerald-200/70' },
+    { label: 'Confirmed', value: pulse?.confirmed, color: 'text-brand', tile: 'bg-brand-tint border-brand/20' },
+    { label: 'Courts open', value: COURTS_OPEN, color: 'text-sky-600', tile: 'bg-sky-50 border-sky-200/70' },
   ]
 
   return (
-    <div className="mx-auto w-full max-w-md space-y-3 rounded-[2rem] bg-ink p-3 text-cream shadow-[0_30px_80px_rgba(26,22,18,0.35)] sm:p-4">
-      <dl className="grid grid-cols-3 divide-x divide-cream/10 rounded-2xl border border-cream/10 bg-cream/[0.03]">
+    <div className="mx-auto w-full max-w-md space-y-3 rounded-[2rem] border border-line bg-paper p-3 text-ink shadow-[0_30px_80px_rgba(122,92,46,0.22)] sm:p-4">
+      <dl className="grid grid-cols-3 gap-2">
         {stats.map((s) => (
-          <div key={s.label} className="px-2 py-4 text-center">
+          <div key={s.label} className={`rounded-2xl border px-2 py-4 text-center ${s.tile}`}>
             <dd className={`font-display text-4xl leading-none ${s.color}`}>{s.value ?? '–'}</dd>
-            <dt className="mt-2 text-[0.65rem] font-bold uppercase tracking-[0.15em] text-cream/50">{s.label}</dt>
+            <dt className="mt-2 text-[0.65rem] font-bold uppercase tracking-[0.15em] text-ink-soft">{s.label}</dt>
           </div>
         ))}
       </dl>
 
-      <div className="overflow-hidden rounded-2xl border border-cream/10 bg-cream/[0.03]">
-        <div className="flex items-center justify-between gap-3 border-b border-cream/10 px-4 py-3">
-          <p className="font-display text-lg uppercase tracking-[0.12em] text-cream/90">Top LEO · {city}</p>
+      <div className="overflow-hidden rounded-2xl border border-line bg-cream/60">
+        <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+          <p className="font-display text-lg uppercase tracking-[0.12em] text-ink">Top LEO · {city}</p>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/40 bg-brand/10 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.15em] text-brand">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-70 motion-reduce:animate-none" />
@@ -109,7 +109,7 @@ export function LivePulse() {
               aria-selected={city === c}
               onClick={() => setCity(c)}
               className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold transition ${
-                city === c ? 'bg-cream text-ink' : 'bg-cream/5 text-cream/60 hover:bg-cream/10 hover:text-cream'
+                city === c ? 'bg-ink text-cream' : 'border border-line bg-paper text-ink-soft hover:border-ink/30 hover:text-ink'
               }`}
             >
               {c}
@@ -118,25 +118,25 @@ export function LivePulse() {
         </div>
         <ol className="mt-2">
           {failed ? (
-            <li className="px-4 py-6 text-center text-sm text-cream/50">Live rankings are unavailable right now.</li>
+            <li className="px-4 py-6 text-center text-sm text-ink-soft">Live rankings are unavailable right now.</li>
           ) : rows === null ? (
-            [0, 1, 2].map((i) => <li key={i} className="mx-4 my-3 h-12 animate-pulse rounded-xl bg-cream/5" />)
+            [0, 1, 2].map((i) => <li key={i} className="mx-4 my-3 h-12 animate-pulse rounded-xl bg-line/60" />)
           ) : rows.length === 0 ? (
-            <li className="px-4 py-6 text-center text-sm text-cream/60">No ranked players in {city} yet. Be the first.</li>
+            <li className="px-4 py-6 text-center text-sm text-ink-soft">No ranked players in {city} yet. Be the first.</li>
           ) : (
             rows.map((r) => {
               const place = rows.filter((o) => o.score > r.score).length
               const tied = rows.some((o) => o.uid !== r.uid && o.score === r.score)
               const name = r.username ? `@${r.username}` : r.displayName
               return (
-                <li key={r.uid} className="border-t border-cream/5 first:border-t-0">
-                  <Link href="/play#rankings" className="flex items-center gap-3 px-4 py-3 transition hover:bg-cream/5">
-                    <span className={`w-7 font-display text-2xl ${PLACE_COLORS[place] ?? 'text-cream/60'}`}>
+                <li key={r.uid} className="border-t border-line/70 first:border-t-0">
+                  <Link href="/play#rankings" className="flex items-center gap-3 px-4 py-3 transition hover:bg-brand-tint/50">
+                    <span className={`w-7 font-display text-2xl ${PLACE_COLORS[place] ?? 'text-ink-soft'}`}>
                       {tied ? 'T' : ''}
                       {place + 1}
                     </span>
                     <span
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br font-display text-base text-ink ${AVATARS[hash(r.uid) % AVATARS.length]}`}
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br font-display text-base text-ink ring-2 ring-paper ${AVATARS[hash(r.uid) % AVATARS.length]}`}
                       aria-hidden
                     >
                       {initials(r.displayName || r.username)}
@@ -144,7 +144,7 @@ export function LivePulse() {
                     <span className="min-w-0 flex-1 truncate text-base font-semibold">{name}</span>
                     <span className="text-right">
                       <span className="block font-display text-2xl leading-none text-brand">{r.score}</span>
-                      {r.calibrating && <span className="text-[0.6rem] font-bold uppercase tracking-wider text-cream/40">Calibrating</span>}
+                      {r.calibrating && <span className="text-[0.6rem] font-bold uppercase tracking-wider text-ink-soft/80">Calibrating</span>}
                     </span>
                   </Link>
                 </li>
@@ -154,7 +154,7 @@ export function LivePulse() {
         </ol>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-cream/10 bg-cream/[0.03] py-3 text-sm">
+      <div className="overflow-hidden rounded-2xl bg-ink py-3 text-sm">
         {runs && runs.length > 0 ? (
           <div className="flex w-max animate-[hs-marquee_40s_linear_infinite] gap-10 whitespace-nowrap hover:[animation-play-state:paused] motion-reduce:animate-none">
             {[...runs, ...runs].map((r, i) => (
@@ -172,14 +172,14 @@ export function LivePulse() {
 
       <Link
         href="/play"
-        className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-brand to-brand-ink px-6 py-4 text-base font-bold text-ink shadow-[0_10px_40px_rgba(255,107,53,0.35)] transition hover:brightness-110"
+        className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-brand to-brand-ink px-6 py-4 text-base font-bold text-white shadow-[0_10px_30px_rgba(255,107,53,0.3)] transition hover:brightness-110"
       >
         <Zap className="h-5 w-5" aria-hidden />
         Create your account
       </Link>
       <Link
         href="/play#rankings"
-        className="flex items-center justify-center gap-2 rounded-2xl border border-cream/10 bg-cream/[0.03] px-6 py-4 text-base font-semibold text-cream/80 transition hover:bg-cream/10 hover:text-cream"
+        className="flex items-center justify-center gap-2 rounded-2xl border border-line bg-cream/60 px-6 py-4 text-base font-semibold text-ink transition hover:border-ink/30 hover:bg-cream"
       >
         <ExternalLink className="h-4 w-4" aria-hidden />
         Explore the beta first

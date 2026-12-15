@@ -70,7 +70,7 @@ export default function HomePage() {
           </div>
 
           <div id="live" className="relative scroll-mt-20">
-            <div className="pointer-events-none absolute inset-x-6 inset-y-10 rounded-[2.5rem] bg-brand/25 blur-3xl" />
+            <div className="pointer-events-none absolute inset-x-6 inset-y-10 rounded-[2.5rem] bg-brand/15 blur-3xl" />
             <div className="relative">
               <LivePulse />
             </div>
