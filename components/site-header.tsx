@@ -16,6 +16,7 @@ const PANEL_NAV: { label: string; hint: string; panel: PanelId }[] = [
 
 const LINKS = [
   { label: 'Home', href: '/' },
+  { label: 'Claim your handle (web beta)', href: '/play' },
   { label: 'Privacy Policy', href: '/privacy' },
   { label: 'Terms of Service', href: '/terms' },
 ]
