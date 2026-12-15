@@ -100,7 +100,7 @@ export function LivePulse() {
             Live
           </span>
         </div>
-        <div className="flex gap-1.5 overflow-x-auto px-4 pt-3" role="tablist" aria-label="City">
+        <div className="flex flex-wrap gap-2 px-4 pb-1 pt-3" role="tablist" aria-label="City">
           {CITIES.map((c) => (
             <button
               key={c}
@@ -108,8 +108,8 @@ export function LivePulse() {
               role="tab"
               aria-selected={city === c}
               onClick={() => setCity(c)}
-              className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold transition ${
-                city === c ? 'bg-ink text-cream' : 'border border-line bg-paper text-ink-soft hover:border-ink/30 hover:text-ink'
+              className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                city === c ? 'border-ink bg-ink text-cream' : 'border-line bg-paper text-ink-soft hover:border-ink/30 hover:text-ink'
               }`}
             >
               {c}
