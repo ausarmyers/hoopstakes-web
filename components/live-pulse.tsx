@@ -100,7 +100,11 @@ export function LivePulse() {
             Live
           </span>
         </div>
-        <div className="flex flex-wrap gap-2 px-4 pb-1 pt-3" role="tablist" aria-label="City">
+        <div
+          className="flex gap-2 overflow-x-auto pb-1 pl-4 pr-8 pt-3 [scrollbar-width:none] [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] [&::-webkit-scrollbar]:hidden"
+          role="tablist"
+          aria-label="City"
+        >
           {CITIES.map((c) => (
             <button
               key={c}
@@ -108,7 +112,7 @@ export function LivePulse() {
               role="tab"
               aria-selected={city === c}
               onClick={() => setCity(c)}
-              className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
                 city === c ? 'border-ink bg-ink text-cream' : 'border-line bg-paper text-ink-soft hover:border-ink/30 hover:text-ink'
               }`}
             >
