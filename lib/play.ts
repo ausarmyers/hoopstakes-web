@@ -8,6 +8,7 @@ import {
   orderBy,
   query,
   serverTimestamp,
+  Timestamp,
   where,
   writeBatch,
   type DocumentData,
@@ -162,6 +163,53 @@ export async function fetchMyRank(city: string, kind: BoardKind, value: number):
 
 export function rowFromProfile(uid: string, data: DocumentData) {
   return toRow(uid, data)
+}
+
+export function boardQuery(city: string, size: number) {
+  return query(collection(db, 'users'), ...cityQuery(city), orderBy('leo.score', 'desc'), limit(size))
+}
+
+export function boardRows(docs: { id: string; data: () => DocumentData }[]) {
+  return docs.map((d) => toRow(d.id, d.data()))
+}
+
+/** Counts straight from matches: logged since local midnight, and confirmed all-time. */
+export async function fetchPulse() {
+  const midnight = new Date()
+  midnight.setHours(0, 0, 0, 0)
+  const [today, confirmed] = await Promise.all([
+    getCountFromServer(query(collection(db, 'matches'), where('createdAt', '>=', Timestamp.fromDate(midnight)))),
+    getCountFromServer(query(collection(db, 'matches'), where('status', '==', 'confirmed'))),
+  ])
+  return { today: today.data().count, confirmed: confirmed.data().count }
+}
+
+export type RecentRun = { id: string; winner: string; loser: string; winnerScore: number; loserScore: number; court: string }
+
+/** Latest confirmed 1v1s. Filters client-side so it needs no extra composite index. */
+export async function fetchRecentRuns(max = 8): Promise<RecentRun[]> {
+  const snap = await getDocs(query(collection(db, 'matches'), orderBy('createdAt', 'desc'), limit(30)))
+  const runs = snap.docs.filter((d) => d.data().status === 'confirmed').slice(0, max)
+  const uids = [...new Set(runs.flatMap((d) => [String(d.data().winnerUid ?? ''), String(d.data().loserUid ?? '')]))].filter(Boolean)
+  const names = new Map<string, string>()
+  await Promise.all(
+    uids.map(async (uid) => {
+      const u = await getDoc(doc(db, 'users', uid)).catch(() => null)
+      const data = u?.exists() ? u.data() : null
+      names.set(uid, data?.username ? `@${data.username}` : String(data?.displayName ?? 'A hooper'))
+    }),
+  )
+  return runs.map((d) => {
+    const m = d.data()
+    return {
+      id: d.id,
+      winner: names.get(String(m.winnerUid)) ?? 'A hooper',
+      loser: names.get(String(m.loserUid)) ?? 'A hooper',
+      winnerScore: Number(m.winnerScore ?? 0),
+      loserScore: Number(m.loserScore ?? 0),
+      court: COURTS.find((c) => c.id === m.courtId)?.name ?? String(m.courtCity ?? ''),
+    }
+  })
 }
 
 export type SubmitResult = { matchId: string; status: string; preview?: { delta: number; ranked: boolean; rankedNote: string | null } | null }

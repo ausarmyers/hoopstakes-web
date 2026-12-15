@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { SocialLinks } from '@/components/social-links'
 import { PanelButton } from '@/components/info-panels'
 import { ShowcaseCarousel } from '@/components/showcase-carousel'
+import { LivePulse } from '@/components/live-pulse'
 
 export const metadata: Metadata = {
   title: 'HoopStakes | Find runs. Climb the ranks.',
@@ -106,6 +107,20 @@ export default function HomePage() {
           Play <span className="text-ink">/</span> Rank <span className="text-ink">/</span> Own
         </p>
       </div>
+
+      {/* Live */}
+      <section id="live" className="scroll-mt-20 mx-auto grid max-w-6xl items-center gap-8 px-4 pt-10 md:grid-cols-2 md:gap-12 md:pt-20">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand">Live from the courts</p>
+          <h2 className="mt-2 font-display text-4xl uppercase tracking-tight text-ink sm:text-6xl">
+            Who&apos;s running it<Dot />
+          </h2>
+          <p className="mt-4 max-w-md text-lg text-ink-soft">
+            Real rankings and real results, straight from the app. Pick a city and see who&apos;s on top.
+          </p>
+        </div>
+        <LivePulse />
+      </section>
 
       {/* Showcase */}
       <section id="app" className="scroll-mt-20 px-3 py-10 sm:px-4 md:py-20">

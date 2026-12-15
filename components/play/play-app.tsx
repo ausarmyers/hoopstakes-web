@@ -538,7 +538,7 @@ function LogMatch({ uid, onSubmitted }: { uid: string; onSubmitted: () => void }
         <p className="mt-2 text-sm text-ink">
           {confirmed
             ? `Your loss to @${result.opponent.username} is confirmed and counts now. They can still dispute the score.`
-            : `Unverified until @${result.opponent.username} confirms it in the HoopStakes app. LEO only changes after they confirm.`}
+              : `Unverified until @${result.opponent.username} confirms it in the HoopStakes app. If they don't respond within 24 hours, it confirms automatically and LEO updates.`}
         </p>
         <p className="mt-2 text-xs text-ink-soft">Logged from the web: no court QR or location proof is attached.</p>
         <button type="button" onClick={() => setResult(null)} className={`${primaryBtn} mt-4`}>
@@ -551,7 +551,7 @@ function LogMatch({ uid, onSubmitted }: { uid: string; onSubmitted: () => void }
   return (
     <section className={card}>
       <h2 className="font-display text-2xl uppercase tracking-wide text-ink">Log a 1v1</h2>
-      <p className="mt-1 text-sm text-ink-soft">Your opponent confirms in the app. Nothing counts until they do, unless you report your own loss.</p>
+      <p className="mt-1 text-sm text-ink-soft">Your opponent confirms in the app, or it confirms automatically after 24 hours. Reporting your own loss counts right away.</p>
 
       <div className="mt-5">
         <div className="mb-1.5 flex items-center justify-between">
@@ -669,7 +669,7 @@ function Leaderboard({ sessionReady, uid, profile, version }: { sessionReady: bo
   }, [sessionReady, city, kind, uid, profile, version])
 
   return (
-    <section className={card}>
+    <section id="rankings" className={`${card} scroll-mt-20`}>
       <h2 className="font-display text-2xl uppercase tracking-wide text-ink">City rankings</h2>
       <div className="mt-3 flex flex-wrap gap-2">
         {CITIES.map((c) => (
