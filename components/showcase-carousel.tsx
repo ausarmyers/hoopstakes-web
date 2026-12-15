@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 
 const SLIDES = [
   {
@@ -69,6 +69,8 @@ export function ShowcaseCarousel() {
     goTo(i)
   }
 
+  const slide = SLIDES[index] ?? SLIDES[0]
+
   return (
     <div
       ref={rootRef}
@@ -84,60 +86,53 @@ export function ShowcaseCarousel() {
       }}
     >
       <div className="order-2 md:order-1">
-        <ol className="space-y-2">
+        <div className="flex gap-2" role="group" aria-label="Choose a screen">
           {SLIDES.map((s, i) => {
             const active = i === index
             return (
-              <li
+              <button
                 key={s.word}
-                className={`relative overflow-hidden rounded-2xl border transition ${
-                  active ? 'border-cream/15 bg-cream/[0.06]' : 'border-cream/5 hover:border-cream/15'
+                type="button"
+                aria-pressed={active}
+                onClick={() => pick(i)}
+                className={`relative overflow-hidden rounded-full px-4 py-1.5 text-sm font-bold uppercase tracking-wide transition ${
+                  active ? 'bg-brand text-white' : 'bg-cream/10 text-cream/60 hover:bg-cream/20 hover:text-cream'
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() => pick(i)}
-                  aria-current={active ? 'step' : undefined}
-                  className="flex w-full items-center gap-4 px-5 py-4 text-left"
-                >
-                  <span className={`w-6 font-display text-sm tabular-nums ${active ? 'text-brand' : 'text-cream/35'}`}>0{i + 1}</span>
-                  <span
-                    className={`font-display text-3xl uppercase leading-none tracking-tight sm:text-4xl ${active ? 'text-cream' : 'text-cream/45'}`}
-                  >
-                    {s.word}
-                    {active && <span className="ml-1 inline-block h-[0.18em] w-[0.18em] bg-brand" />}
-                  </span>
-                  {!active && <span className="ml-auto hidden truncate text-sm text-cream/40 lg:block">{s.title}</span>}
-                </button>
-                {active && (
-                  <div className="animate-in fade-in slide-in-from-bottom-1 px-5 pb-5 duration-500 sm:pl-[3.75rem]" aria-live="polite">
-                    <h3 className="text-lg font-bold text-cream sm:text-xl">{s.title}</h3>
-                    <p className="mt-1.5 leading-7 text-cream/65">{s.body}</p>
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {s.points.map((p) => (
-                        <li key={p} className="rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                {s.word}
                 {active && auto && (
                   <span
                     key={index}
                     aria-hidden
                     onAnimationEnd={() => goTo(index + 1)}
-                    className="absolute inset-x-0 bottom-0 h-0.5 origin-left animate-[hs-progress_6s_linear_forwards] bg-brand motion-reduce:hidden"
+                    className="absolute inset-x-0 bottom-0 h-[3px] origin-left animate-[hs-progress_6s_linear_forwards] bg-white/70 motion-reduce:hidden"
                     style={{ animationPlayState: inView && !hover ? 'running' : 'paused' }}
                   />
                 )}
-              </li>
+              </button>
             )
           })}
-        </ol>
+        </div>
+
+        <div key={slide.word} className="animate-in fade-in slide-in-from-bottom-2 duration-500" aria-live="polite">
+          <p className="hidden font-display text-6xl uppercase leading-none text-cream sm:mt-6 sm:block lg:text-8xl">
+            {slide.word}
+            <span className="ml-1 inline-block h-[0.18em] w-[0.18em] bg-brand" />
+          </p>
+          <h3 className="mt-5 text-xl font-bold text-cream sm:mt-4 sm:text-3xl">{slide.title}</h3>
+          <p className="mt-2 max-w-md text-base leading-7 text-cream/65 sm:text-lg sm:leading-8">{slide.body}</p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {slide.points.map((p) => (
+              <li key={p} className="rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand sm:text-sm">
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <Link
           href="/play"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-brand-ink"
+          className="mt-7 inline-flex items-center gap-2 rounded-full border border-cream/20 px-6 py-3 text-sm font-bold uppercase tracking-wide text-cream transition hover:border-brand hover:bg-brand hover:text-white"
         >
           Try it on the web
           <ArrowRight className="h-4 w-4" aria-hidden />
@@ -145,7 +140,7 @@ export function ShowcaseCarousel() {
       </div>
 
       <div className="order-1 md:order-2">
-        <div className="relative mx-auto max-w-[260px] sm:max-w-xs md:max-w-sm">
+        <div className="relative mx-auto max-w-[240px] sm:max-w-xs md:max-w-sm">
           <div className="absolute -inset-8 rounded-[3rem] bg-brand/30 blur-3xl" />
           <div
             ref={trackRef}
@@ -173,6 +168,36 @@ export function ShowcaseCarousel() {
                 />
               </div>
             ))}
+          </div>
+
+          <div className="relative mt-4 flex items-center justify-between md:mt-6">
+            <button
+              type="button"
+              onClick={() => pick(index - 1)}
+              aria-label="Previous screen"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/15 text-cream transition hover:border-brand hover:bg-brand"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <div className="flex gap-2">
+              {SLIDES.map((s, i) => (
+                <button
+                  key={s.word}
+                  type="button"
+                  onClick={() => pick(i)}
+                  aria-label={`Show ${s.word}`}
+                  className={`h-2 rounded-full transition-all ${i === index ? 'w-8 bg-brand' : 'w-2 bg-cream/30 hover:bg-cream/60'}`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => pick(index + 1)}
+              aria-label="Next screen"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/15 text-cream transition hover:border-brand hover:bg-brand"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
           </div>
         </div>
       </div>
