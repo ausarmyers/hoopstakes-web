@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { AppStoreBadge } from '@/components/app-store-badge'
 import { SocialLinks } from '@/components/social-links'
 import { PanelButton } from '@/components/info-panels'
 import { ShowcaseCarousel } from '@/components/showcase-carousel'
@@ -45,7 +46,8 @@ export default function HomePage() {
             <p className="mt-6 max-w-md text-lg text-ink-soft">
               The pickup basketball app for finding games, playing fair 1v1s, and proving where you stand in your city.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <AppStoreBadge className="mt-8" />
+            <div className="mt-5 flex flex-wrap gap-3">
               <PanelButton
                 panel="courts"
                 className="rounded-full bg-brand px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-brand-ink hover:shadow-[0_10px_40px_rgba(255,107,53,0.4)]"
@@ -107,6 +109,7 @@ export default function HomePage() {
           <h2 className="relative font-display text-5xl uppercase tracking-tight sm:text-6xl">Join the run</h2>
           <p className="relative mx-auto mt-3 max-w-md text-white/85">New features, top players, and court highlights. Follow along.</p>
           <div className="relative mt-8">
+            <AppStoreBadge className="mb-6" />
             <SocialLinks showHandles />
           </div>
         </div>
