@@ -24,7 +24,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(255,107,53,0.18),_transparent_55%)]" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 pb-6 pt-10 md:grid-cols-2 md:gap-12 md:pb-20 md:pt-20">
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 pb-6 pt-10 md:grid-cols-2 md:gap-12 md:pb-20 md:pt-20">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-ink-soft">
               <span className="relative flex h-2 w-2">
